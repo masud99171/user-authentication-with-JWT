@@ -96,6 +96,7 @@ def create_todos(user : user_dependency,db: db_dependency , new_todo : todo):
     todo_model = todos(**new_todo.model_dump(),owner_id = user.get('id'))
     db.add(todo_model)
     db.commit()
+    return "kaj hoye geche"
 
 @app.put('/edit/{todo_id}')
 def update_todo(user : user_dependency,db : db_dependency,todo_id:int,update_todo: todo_update):
